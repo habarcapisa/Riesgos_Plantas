@@ -1,0 +1,29 @@
+substitutions:
+  _IMAGE: "us-central1-docker.pkg.dev/psa-intreg-aad/matriz-riesgos-plantas/matriz-riesgos-plantas-mvp:latest"
+
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "--build-arg"
+      - "VITE_API_BASE_URL=/"
+      - "--build-arg"
+      - "VITE_API_URL=/"
+      - "--build-arg"
+      - "VITE_APP_MODE=prod"
+      - "--build-arg"
+      - "VITE_USE_MOCKS=false"
+      - "-t"
+      - "${_IMAGE}"
+      - "."
+
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "push"
+      - "${_IMAGE}"
+
+images:
+  - "${_IMAGE}"
+
+options:
+  logging: CLOUD_LOGGING_ONLY

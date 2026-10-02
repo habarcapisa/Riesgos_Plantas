@@ -1,0 +1,1 @@
+const text = ' P r o d u c t o   c o n   F D E   e n   v a l o r a c i ó n   d u r a n t e'; console.log('Original: ' + text); console.log('Cleaned: ' + text.replace(/(?<=[a-zA-ZáéíóúÁÉÍÓÚñÑ]) (?=[a-zA-ZáéíóúÁÉÍÓÚñÑ])/g, ''));

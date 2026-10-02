@@ -1,0 +1,1 @@
+export { PlantRiskHistoryView } from "../PlantRiskHistoryView";

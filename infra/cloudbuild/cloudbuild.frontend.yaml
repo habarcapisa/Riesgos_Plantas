@@ -1,0 +1,41 @@
+﻿steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "build",
+        "-t",
+        "us-central1-docker.pkg.dev/$PROJECT_ID/matriz-riesgos-plantas/frontend:$SHORT_SHA",
+        "./frontend"
+      ]
+
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      [
+        "push",
+        "us-central1-docker.pkg.dev/$PROJECT_ID/matriz-riesgos-plantas/frontend:$SHORT_SHA"
+      ]
+
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: "gcloud"
+    args:
+      [
+        "run",
+        "deploy",
+        "matriz-riesgos-plantas-web",
+        "--image",
+        "us-central1-docker.pkg.dev/$PROJECT_ID/matriz-riesgos-plantas/frontend:$SHORT_SHA",
+        "--region",
+        "us-central1",
+        "--platform",
+        "managed",
+        "--allow-unauthenticated",
+        "--memory",
+        "512Mi",
+        "--cpu",
+        "1",
+        "--timeout",
+        "300"
+      ]
+
+images:
+  - "us-central1-docker.pkg.dev/$PROJECT_ID/matriz-riesgos-plantas/frontend:$SHORT_SHA"

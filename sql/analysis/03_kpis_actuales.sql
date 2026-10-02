@@ -1,0 +1,21 @@
+﻿SELECT
+  COUNT(*) AS total_riesgos_visibles,
+  COUNTIF(nivel_de_riesgo_norm = 'Crítico') AS riesgos_criticos,
+  COUNTIF(nivel_de_riesgo_norm = 'Mayor') AS riesgos_mayores,
+  COUNTIF(nivel_de_riesgo_norm = 'Menor') AS riesgos_menores,
+  AVG(avg_ponderado_avance) AS avance_ponderado_promedio,
+  AVG(avg_avance_real_ajustado) AS avance_real_ajustado_promedio,
+  AVG(gap_vs_plan) AS gap_promedio_vs_plan,
+  COUNTIF(nivel_de_riesgo_norm = 'Crítico' AND gap_vs_plan < 0) AS riesgos_criticos_fuera_de_plan,
+  COUNTIF(proyectos_sin_proyecto > 0) AS riesgos_con_proyectos_sin_proyecto,
+  COUNTIF(nivel_de_riesgo_norm = 'Crítico' AND proyectos_sin_proyecto > 0) AS riesgos_criticos_sin_proyecto,
+  SUM(total_proyectos) AS total_proyectos,
+  SUM(proyectos_completados) AS proyectos_completados,
+  SUM(proyectos_atrasados) AS proyectos_atrasados,
+  SUM(proyectos_sin_proyecto) AS proyectos_sin_proyecto,
+  SUM(proyectos_en_tiempo) AS proyectos_en_tiempo,
+  SAFE_DIVIDE(SUM(proyectos_atrasados), SUM(total_proyectos)) AS tasa_atraso_global,
+  SAFE_DIVIDE(SUM(proyectos_completados), SUM(total_proyectos)) AS tasa_completado_global,
+  SAFE_DIVIDE(SUM(proyectos_sin_proyecto), SUM(total_proyectos)) AS tasa_sin_proyecto_global,
+  SUM(exposicion_residual) AS exposicion_residual_total
+FROM `PROJECT_ID.DATASET_ID.vw_matriz_riesgos_actual`;

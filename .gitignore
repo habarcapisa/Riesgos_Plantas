@@ -1,0 +1,60 @@
+﻿# # Python
+# __pycache__/
+# *.pyc
+# .venv/
+# .env
+
+# # Node
+# node_modules/
+# dist/
+# .vite/
+
+# # OS
+# .DS_Store
+# Thumbs.db
+
+# # Logs
+# *.log
+
+# # Exports
+# data/exports/*
+# !data/exports/.gitkeep
+# =========================
+# Variables de entorno y Secretos
+# =========================
+.env
+.env.*
+
+# =========================
+# Backend (Python)
+# =========================
+__pycache__/
+*.py[cod]
+.venv/
+.venv_new/
+
+# =========================
+# Frontend (Node.js / React / Vite)
+# =========================
+node_modules/
+dist/
+.vite/
+
+# =========================
+# Logs
+# =========================
+*.log
+.logs/
+
+# =========================
+# Exports (¡Mantiene tu configuración original!)
+# =========================
+data/exports/*
+!data/exports/.gitkeep
+
+# =========================
+# Archivos del SO y Editores
+# =========================
+.DS_Store
+Thumbs.db
+.vscode/
