@@ -1,4 +1,4 @@
-﻿from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query
 
 from typing import Annotated
 
@@ -24,8 +24,11 @@ from app.services.risk_service import (
     get_dashboard_summary,
     get_filter_options,
     get_history,
+    get_n2_proyectos,
 )
 from app.services.risk_plant_detail_service import get_plant_bubble_detail
+from app.services.n1_general_service import get_n1_general_map_from_bigquery
+from app.services.costo_calidad_service import get_costo_calidad
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -165,7 +168,7 @@ def operational_map(filters: Annotated[dict[str, str | int], Depends(build_filte
 def plant_history(filters: Annotated[dict[str, str | int], Depends(build_filters)]):
     return safe_call(
         lambda: get_plant_history(filters=filters),
-        empty_message="Histórico mensual pendiente de conexión a vista real.",
+        empty_message="HistÃ³rico mensual pendiente de conexiÃ³n a vista real.",
         pending_real_source=not settings.is_mock_mode,
     )
 
@@ -180,9 +183,9 @@ def state_distribution(filters: Annotated[dict[str, str | int], Depends(build_fi
     return safe_call(lambda: get_state_distribution(filters=filters))
 
 
-@router.get("/dashboard-summary")
-def dashboard_summary(filters: Annotated[dict[str, str | int], Depends(build_filters)]):
-    return safe_call(lambda: get_dashboard_summary(filters=filters))
+# @router.get("/dashboard-summary")
+# def dashboard_summary(filters: Annotated[dict[str, str | int], Depends(build_filters)]):
+#     return safe_call(lambda: get_dashboard_summary(filters=filters))
 
 
 @router.get("/plant-detail/{plant_id}")
@@ -226,18 +229,30 @@ def by_plant(filters: Annotated[dict[str, str | int], Depends(build_filters)]):
 def history(filters: Annotated[dict[str, str | int], Depends(build_filters)]):
     return safe_call(
         lambda: get_history(filters=filters),
-        empty_message="Histórico mensual pendiente de conexión a vista real.",
+        empty_message="HistÃ³rico mensual pendiente de conexiÃ³n a vista real.",
         pending_real_source=not settings.is_mock_mode and not settings.legacy_risk_views_configured,
     )
 
 
-@router.get("/{risk_id}")
+@router.get("/n2-proyectos")
+def n2_proyectos(filters: Annotated[dict[str, str | int], Depends(build_filters)]):
+    return safe_call(lambda: get_n2_proyectos(filters=filters), empty_message="Sin informacion real de proyectos N2 para el corte actual.", pending_real_source=False)
+
+@router.get('/n1-general-map')
+def n1_general_map(filters: Annotated[dict[str, str | int], Depends(build_filters)]):
+    return safe_call(lambda: get_n1_general_map_from_bigquery(filters=filters))
+
+@router.get('/costo-calidad')
+def costo_calidad(planta: str = None):
+    return safe_call(lambda: get_costo_calidad(planta=planta))
+
+@router.get('/{risk_id}')
 def risk_detail(risk_id: str):
     def find_risk():
         risks = get_current_risks(limit=10000)
         for risk in risks:
-            if str(risk.get("num_riesgo")) == risk_id or str(risk.get("riesgo_ordenado")) == risk_id:
+            if str(risk.get('num_riesgo')) == risk_id or str(risk.get('riesgo_ordenado')) == risk_id:
                 return risk
         return None
 
-    return safe_call(find_risk, empty_message="Riesgo no encontrado.")
+    return safe_call(find_risk, empty_message='Riesgo no encontrado.')

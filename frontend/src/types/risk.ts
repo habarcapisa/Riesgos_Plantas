@@ -394,6 +394,7 @@ export interface MonthlyHistoryPoint extends HistoryPoint {}
 
 export interface DashboardFilters {
   planta: string;
+  director_planta?: string;
   riesgo_ordenado: string;
   marco_sanitario: string;
   estado_actual: string;

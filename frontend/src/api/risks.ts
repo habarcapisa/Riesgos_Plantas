@@ -638,3 +638,29 @@ function slugify(value: unknown) {
     .replace(/^-|-$/g, "")
     .toLowerCase();
 }
+
+
+export function buildQueryString(filters: any) {
+  if (!filters) return "";
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value && typeof value === 'string' && key !== 'quickFilters') {
+      params.append(key, value);
+    }
+  }
+  const str = params.toString();
+  return str ? "?" + str : "";
+}
+
+export async function getN2Proyectos(filters?: any) {
+  const query = buildQueryString(filters);
+  return getArrayJson<any>(`/api/risks/n2-proyectos${query}`);
+}
+
+export function getCostoCalidad(planta: string) {
+  return getJson<any>(`/api/risks/costo-calidad?planta=${encodeURIComponent(planta)}`);
+}
+
+export function getN1GeneralMap() {
+  return getArrayJson<any>('/api/risks/n1-general-map');
+}

@@ -50,7 +50,8 @@ export function ExecutivePlantBubbleMap({
       left: 86
     },
     tooltip: {
-      trigger: "item",
+      show: false, // Deshabilitado a petición del usuario
+      /* trigger: "item",
       appendToBody: true,
       renderMode: "html",
       backgroundColor: "rgba(8, 13, 20, 0.97)",
@@ -71,7 +72,7 @@ export function ExecutivePlantBubbleMap({
         const category = params.data.category as PlantRiskCategory | undefined;
         if (category) return formatCategoryTooltip(plant, category);
         return formatPlantTooltip(plant, plantDetails[plant.plantId], Boolean(loadingDetailByPlantId[plant.plantId]));
-      }
+      } */
     },
     xAxis: {
       min: X_MIN,

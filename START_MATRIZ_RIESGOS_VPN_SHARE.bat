@@ -178,7 +178,7 @@ echo.
 echo ================================================================================
 echo   SERVIDORES LANZADOS
 echo ================================================================================
-echo Mantén abiertas las ventanas BACKEND y FRONTEND mientras compartas la app.
+echo Mant?n abiertas las ventanas BACKEND y FRONTEND mientras compartas la app.
 echo Para detenerlos, cierra ambas ventanas o presiona Ctrl+C dentro de cada una.
 echo.
 echo URL para compartir:

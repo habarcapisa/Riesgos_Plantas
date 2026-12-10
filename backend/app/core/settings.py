@@ -1,4 +1,4 @@
-﻿from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     bq_dataset_torre_control: str = "torre_de_control"
     bq_view_proyectos_agrupados: str = "vw_proyectos_estrategicos_agrupados_ogb"
     bq_dim_planta_alias: str = "dim_planta_alias"
+    bq_view_n2_proyectos: str = "dim_riesgos_plantas_proyectos_estrategicos"
 
     @property
     def cors_origins_list(self) -> list[str]:
@@ -72,6 +73,10 @@ class Settings(BaseSettings):
     @property
     def risk_plant_month_view_fqn(self) -> str:
         return f"`{self.risk_plant_month_view_ref}`"
+
+    @property
+    def n2_projects_view_fqn(self) -> str:
+        return f"`{self.bq_project_id}.{self.bq_dataset_silver}.{self.bq_view_n2_proyectos}`"
 
     @property
     def normalize_text_function_fqn(self) -> str:

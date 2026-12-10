@@ -1,4 +1,4 @@
-﻿from app.core.settings import settings
+from app.core.settings import settings
 from google.cloud import bigquery
 
 from app.core.data_policy import assert_mock_allowed
@@ -106,7 +106,7 @@ def _normalize_regulatory_focus(risk: dict) -> dict:
         event.get("peso_total_evento") or 0 for event in event_details if isinstance(event, dict)
     )
     enriched["accion_regulatoria_sugerida"] = enriched.get("accion_regulatoria_sugerida") or (
-        "Revisar detonantes regulatorios y confirmar contención" if focus_active else "Sin foco regulatorio activo"
+        "Revisar detonantes regulatorios y confirmar contenciÃ³n" if focus_active else "Sin foco regulatorio activo"
     )
     return enriched
 
@@ -184,9 +184,9 @@ def get_kpis(filters: dict[str, str | int] | None = None):
     completed = sum(r.get("proyectos_completados") or 0 for r in risks)
     no_project = sum(r.get("proyectos_sin_proyecto") or 0 for r in risks)
     regulatory_focus = [r for r in risks if r.get("foco_regulatorio_activo")]
-    critical_regulatory_focus = [r for r in regulatory_focus if r.get("nivel_de_riesgo_norm") == "Crítico"]
+    critical_regulatory_focus = [r for r in regulatory_focus if r.get("nivel_de_riesgo_norm") == "CrÃ­tico"]
 
-    critical = [r for r in risks if r.get("nivel_de_riesgo_norm") == "Crítico"]
+    critical = [r for r in risks if r.get("nivel_de_riesgo_norm") == "CrÃ­tico"]
     critical_out = [r for r in critical if (r.get("gap_vs_plan") or 0) < 0]
 
     progress_values = [r.get("avg_avance_real_ajustado") for r in risks if r.get("avg_avance_real_ajustado") is not None]
@@ -303,14 +303,14 @@ def get_by_plant(filters: dict[str, str | int] | None = None):
 
             item = plant_map[planta]
             item["total_riesgos"] += 1
-            item["riesgos_criticos"] += 1 if risk.get("nivel_de_riesgo_norm") == "Crítico" else 0
+            item["riesgos_criticos"] += 1 if risk.get("nivel_de_riesgo_norm") == "CrÃ­tico" else 0
             item["proyectos_atrasados"] += risk.get("proyectos_atrasados") or 0
             item["proyectos_sin_proyecto"] += risk.get("proyectos_sin_proyecto") or 0
             item["exposicion_residual_total"] += risk.get("exposicion_residual") or 0
             item["score_prioridad_total"] += risk.get("score_prioridad_ajustado") or risk.get("score_prioridad") or 0
             item["focos_regulatorios_activos"] += 1 if risk.get("foco_regulatorio_activo") else 0
             item["riesgos_criticos_con_foco_regulatorio"] += (
-                1 if risk.get("foco_regulatorio_activo") and risk.get("nivel_de_riesgo_norm") == "Crítico" else 0
+                1 if risk.get("foco_regulatorio_activo") and risk.get("nivel_de_riesgo_norm") == "CrÃ­tico" else 0
             )
 
     return sorted(plant_map.values(), key=lambda x: x["score_prioridad_total"], reverse=True)
@@ -338,7 +338,7 @@ def get_history(filters: dict[str, str | int] | None = None):
       AVG(avg_avance_real_ajustado) AS avance_promedio,
       AVG(avg_plan_relativo_anio) AS plan_promedio,
       AVG(gap_vs_plan) AS gap_promedio,
-      COUNTIF(nivel_de_riesgo_norm = 'Crítico' AND gap_vs_plan < 0) AS riesgos_criticos_fuera_de_plan,
+      COUNTIF(nivel_de_riesgo_norm = 'CrÃ­tico' AND gap_vs_plan < 0) AS riesgos_criticos_fuera_de_plan,
       SUM(proyectos_atrasados) AS proyectos_atrasados
     FROM {settings.view_historico_fqn}
     {where_sql}
@@ -392,7 +392,7 @@ def _enrich_plant_state(input_data: dict, position: dict | None = None) -> dict:
         "focusState": "on" if focus_on else "off",
         "focusLabel": "Riesgo nuevo" if focus_on else "Sin riesgo nuevo",
         "triggerEvents": _build_trigger_events(input_data),
-        "motivoColor": input_data.get("reasonSummary") or "Sin explicación disponible.",
+        "motivoColor": input_data.get("reasonSummary") or "Sin explicaciÃ³n disponible.",
         "accionSugerida": input_data.get("actionSuggestion") or "Monitorear.",
     }
 
@@ -418,16 +418,16 @@ def get_operational_map(filters: dict[str, str | int] | None = None):
 
 def _history_reason(state: str, plant_name: str, month_name: str, previous_state: str | None = None) -> str:
     base = {
-        "green": f"{plant_name} se mantiene sin riesgos mayores o críticos vigentes en {month_name}.",
+        "green": f"{plant_name} se mantiene sin riesgos mayores o crÃ­ticos vigentes en {month_name}.",
         "yellow": f"{plant_name} presenta riesgo mayor vigente en {month_name}, sin riesgo nuevo del corte.",
         "red": f"{plant_name} presenta riesgo critico vigente en {month_name}, sin riesgo nuevo activo.",
-        "yellow_on": f"{plant_name} entra en atención en {month_name} por riesgo nuevo posterior al 31/01/2026.",
-        "red_on": f"{plant_name} entra en atención roja en {month_name} por riesgo nuevo critico o color base rojo con riesgo nuevo.",
-        "gray": f"{plant_name} no tiene información suficiente para clasificar el corte de {month_name}.",
-    }.get(state, f"{plant_name} no tiene información suficiente para clasificar el corte de {month_name}.")
+        "yellow_on": f"{plant_name} entra en atenciÃ³n en {month_name} por riesgo nuevo posterior al 31/01/2026.",
+        "red_on": f"{plant_name} entra en atenciÃ³n roja en {month_name} por riesgo nuevo critico o color base rojo con riesgo nuevo.",
+        "gray": f"{plant_name} no tiene informaciÃ³n suficiente para clasificar el corte de {month_name}.",
+    }.get(state, f"{plant_name} no tiene informaciÃ³n suficiente para clasificar el corte de {month_name}.")
 
     if previous_state and previous_state != state:
-        return f"{base} Cambió desde {get_state_label(previous_state)} en el mes anterior."
+        return f"{base} CambiÃ³ desde {get_state_label(previous_state)} en el mes anterior."
     if previous_state:
         return f"{base} Se mantiene respecto al mes anterior."
     return base
@@ -572,3 +572,102 @@ def get_filter_options(filters: dict[str, str | int] | None = None):
             for row in rows
         ],
     }
+
+def get_n2_proyectos(filters: dict[str, str | int] | None = None):
+    client = get_bigquery_client()
+    try:
+        where_sql, parameters = _build_bigquery_filters(filters)
+        query = f'''
+        WITH dim_dedup AS (
+            SELECT 
+                LOWER(TRIM(entidad_operativa_nombre_norm)) AS norm_name,
+                ANY_VALUE(unidad_operativa) AS unidad_operativa,
+                ANY_VALUE(unidad_negocio) AS unidad_negocio
+            FROM `psa-intreg-aad.riesgos_plantas_bronze.dim_entidad_operativa`
+            GROUP BY 1
+        ),
+        base_data AS (
+            SELECT 
+              n2.planta,
+              n2.planta AS Plantas,
+              d.unidad_operativa,
+              COALESCE(n2.unidad_negocio, d.unidad_negocio) AS unidad_negocio,
+              n2.riesgo,
+              CAST(n2.fecha_caducidad AS STRING) as fecha_caducidad,
+              n2.ponderacion_riesgo,
+              n2.impacto_financiero,
+              n2.nivel_riesgo,
+              n2.relacion_otro_riesgo,
+              n2.detectabilidad,
+              n2.impacto_regulatorio,
+              n2.impacto_negocio,
+              n2.impacto_paciente,
+              n2.impacto_reputacion,
+              n2.riesgo_de_negocio,
+              n2.meta_adicional,
+              n2.subsistemas,
+              n2.estatus_contencion,
+              n2.mes_cierre_contencion,
+              n2.estatus_remediacion,
+              n2.mes_cierre_remediacion
+            FROM {settings.n2_projects_view_fqn} n2
+            LEFT JOIN dim_dedup d
+              ON LOWER(TRIM(n2.planta)) = d.norm_name
+        )
+        SELECT *
+        FROM base_data
+        {where_sql}
+        '''
+        job_config = bigquery.QueryJobConfig(query_parameters=parameters)
+        rows = client.query(query, job_config=job_config).result()
+        return _rows_to_dicts(rows)
+    except Exception:
+        # Fallback sin costo de cuota usando list_rows
+        n2_table = client.get_table(f"{settings.bq_project_id}.{settings.bq_dataset_silver}.{settings.bq_view_n2_proyectos}")
+        n2_rows = [dict(r) for r in client.list_rows(n2_table)]
+        
+        try:
+            dim_table = client.get_table("psa-intreg-aad.riesgos_plantas_bronze.dim_entidad_operativa")
+            dim_map = {
+                str(r.get("entidad_operativa_nombre_norm") or "").strip().lower(): r
+                for r in client.list_rows(dim_table)
+            }
+        except Exception:
+            dim_map = {}
+            
+        enriched = []
+        for r in n2_rows:
+            p_key = str(r.get("planta") or "").strip().lower()
+            dim_match = dim_map.get(p_key, {})
+            row_dict = {
+                "planta": r.get("planta"),
+                "Plantas": r.get("planta"),
+                "unidad_operativa": dim_match.get("unidad_operativa"),
+                "unidad_negocio": dim_match.get("unidad_negocio"),
+                "riesgo": r.get("riesgo"),
+                "fecha_caducidad": str(r["fecha_caducidad"]) if r.get("fecha_caducidad") is not None else None,
+                "ponderacion_riesgo": r.get("ponderacion_riesgo") or 0,
+                "impacto_financiero": r.get("impacto_financiero"),
+                "nivel_riesgo": r.get("nivel_riesgo"),
+                "relacion_otro_riesgo": r.get("relacion_otro_riesgo"),
+                "detectabilidad": r.get("detectabilidad"),
+                "impacto_regulatorio": r.get("impacto_regulatorio"),
+                "impacto_negocio": r.get("impacto_negocio"),
+                "impacto_paciente": r.get("impacto_paciente"),
+                "impacto_reputacion": r.get("impacto_reputacion"),
+                "riesgo_de_negocio": r.get("riesgo_de_negocio"),
+                "subsistemas": r.get("subsistemas"),
+                "estatus_contencion": r.get("estatus_contencion"),
+                "mes_cierre_contencion": r.get("mes_cierre_contencion"),
+                "estatus_remediacion": r.get("estatus_remediacion"),
+                "mes_cierre_remediacion": r.get("mes_cierre_remediacion"),
+            }
+            enriched.append(row_dict)
+            
+        if filters:
+            return _apply_mock_filters(enriched, filters)
+        return enriched
+
+
+
+

@@ -30,6 +30,7 @@ interface RiskLegendProps {
 export function RiskLegend({ activeFocus, activeState, onSelectFocus, onSelectState }: RiskLegendProps) {
   return (
     <div className="official-risk-legend compact">
+      {/* 
       <div className="orbital-legend-block" aria-label="Estructura del marcador">
         <span className="legend-block-title">Estructura</span>
         <div className="orbital-marker-demo" aria-hidden="true">
@@ -43,6 +44,7 @@ export function RiskLegend({ activeFocus, activeState, onSelectFocus, onSelectSt
           <span>Anillo 2: Regulatorio</span>
         </div>
       </div>
+      */}
 
       <div className="legend-section">
         <span className="legend-block-title">Color del riesgo</span>
@@ -64,6 +66,7 @@ export function RiskLegend({ activeFocus, activeState, onSelectFocus, onSelectSt
         </div>
       </div>
 
+      {/* 
       <div className="legend-section">
         <span className="legend-block-title">Halo / Foco</span>
         <div className="focus-rule">
@@ -88,6 +91,7 @@ export function RiskLegend({ activeFocus, activeState, onSelectFocus, onSelectSt
           </button>
         </div>
       </div>
+      */}
     </div>
   );
 }
