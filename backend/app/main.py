@@ -5,6 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from app.api.admin import router as admin_router
+from app.api.auth import router as auth_router
 from app.api.diagnostics import router as diagnostics_router
 from app.api.risks import router as risks_router
 from app.core.settings import settings
@@ -42,7 +44,9 @@ def health():
 
 
 #  Registro de Rutas del Negocio
+app.include_router(auth_router, prefix="/api/auth", tags=["auth"])
 app.include_router(risks_router, prefix="/api/risks", tags=["risks"])
+app.include_router(admin_router, prefix="/api/admin", tags=["admin"])
 app.include_router(diagnostics_router, prefix="/api/diagnostics", tags=["diagnostics"])
 
 if FRONTEND_INDEX.exists():

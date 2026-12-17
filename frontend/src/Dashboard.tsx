@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Filter, RotateCcw, SlidersHorizontal, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Filter, RotateCcw, SlidersHorizontal, X, ChevronLeft, ChevronRight, LogOut } from "lucide-react";
 import { getCurrentRisks, getExecutiveMap, getKpis, getPlantBubbleDetail, getPlantHistory } from "./api/risks";
 import { InfoTooltip } from "./components/InfoTooltip";
 import { PlantRiskDetailPanel } from "./components/PlantRiskDetailPanel";
@@ -15,6 +15,7 @@ import { N1Cuadrante } from "./components/n1/N1Cuadrante";
 import { N1BubbleChart } from "./components/n1/N1BubbleChart";
 import { N1RankingTable } from "./components/n1/N1RankingTable";
 import { N1PlantDetailPanel } from "./components/n1/N1PlantDetailPanel";
+import { useAuth } from "./context/AuthContext";
 
 import { getN1GeneralMap } from "./api/risks";
 import type { N1GeneralData } from "./types/n1";
@@ -104,6 +105,7 @@ type PlantPriorityRow = PlantPriorityItem & {
 import logoDaia from './assets/logo-DAIA.png';
 
 export default function Dashboard() {
+  const { currentUser, logout } = useAuth();
   const [allRisks, setAllRisks] = useState<RiskRecord[]>([]);
   const [filters, setFilters] = useState<DashboardFilters>(EMPTY_FILTERS);
   const [selectedRisk, setSelectedRisk] = useState<RiskRecord | null>(null);
@@ -465,7 +467,7 @@ export default function Dashboard() {
               <ActiveFiltersBar chips={activeFilterChips} onClear={clearAllFilters} onRemove={removeFilterChip} />
             )}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', height: '100%' }}>
             <ExecutiveExportPanel
               activeFilterLabels={activeFilterChips.map((chip) => chip.label)}
               kpis={kpis}
@@ -473,6 +475,61 @@ export default function Dashboard() {
               rows={managementRows}
               n1Data={n1GeneralData}
             />
+
+            {/* Usuario activo y Logout */}
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", paddingLeft: "12px", borderLeft: "1px solid var(--border-soft)" }}>
+              <div
+                style={{
+                  width: "30px",
+                  height: "30px",
+                  borderRadius: "50%",
+                  backgroundColor: "#0284c7",
+                  color: "#ffffff",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontWeight: "700",
+                  fontSize: "12px",
+                  boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
+                }}
+                title={`Sesión activa: ${currentUser.name} (${currentUser.email})\nRol: ${currentUser.role}`}
+              >
+                {currentUser.name.charAt(0).toUpperCase()}
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <span style={{ fontSize: "11px", fontWeight: "700", color: "#1e293b", maxWidth: "120px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  {currentUser.name.split(" ")[0]}
+                </span>
+                <span style={{ fontSize: "10px", color: "#64748b", fontWeight: "600" }}>
+                  {currentUser.role === "ADMIN" ? "👑 Admin" : currentUser.role}
+                </span>
+              </div>
+
+              <button
+                onClick={logout}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "4px",
+                  padding: "5px 9px",
+                  borderRadius: "6px",
+                  border: "1px solid #fecaca",
+                  backgroundColor: "#fff1f2",
+                  color: "#be123c",
+                  fontSize: "11px",
+                  fontWeight: "700",
+                  cursor: "pointer",
+                  marginLeft: "2px",
+                  boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
+                  transition: "all 0.15s",
+                }}
+                title="Cerrar sesión corporativa segura"
+              >
+                <LogOut size={12} />
+                <span>Salir</span>
+              </button>
+            </div>
           </div>
         </div>
       </aside>

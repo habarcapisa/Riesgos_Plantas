@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { N2BubbleChart } from "./N2BubbleChart";
 import { N2PlantImpactBarChart } from "./N2PlantImpactBarChart";
+import { N2ProyectosInfoTooltip } from "./N2ProyectosInfoTooltip";
 import { getN2Proyectos } from "../../api/risks";
 import { N2RiskData } from "../../types/n2";
 import type { DashboardFilters } from "../../types/risk";
@@ -405,6 +406,10 @@ export function N2DashboardView({ filters, n1Data }: N2DashboardViewProps) {
                   {riskCounts.menorRows} {riskCounts.menorRows === 1 ? "proyecto en plantas" : "proyectos en plantas"}
                 </div>
               </div>
+            </div>
+
+            <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", marginTop: "2px", marginBottom: "-8px" }}>
+              <N2ProyectosInfoTooltip />
             </div>
 
             <N2BubbleChart data={filteredData} />

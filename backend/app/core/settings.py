@@ -30,6 +30,17 @@ class Settings(BaseSettings):
     bq_dim_planta_alias: str = "dim_planta_alias"
     bq_view_n2_proyectos: str = "dim_riesgos_plantas_proyectos_estrategicos"
 
+    # Microsoft Entra ID / OAuth 2.0 Settings (se obtienen en runtime desde GCP Secret Manager)
+    secret_manager_resource_id: str = "projects/410321980140/secrets/riesgos-plantas-logging/versions/latest"
+    ms_tenant_id: str = ""
+    ms_client_id: str = ""
+    ms_client_secret: str = ""
+    default_redirect_uri: str = "https://riesgos-plantas.careapp.app/api/auth/callback"
+    local_redirect_uri: str = "http://localhost:8011/api/auth/callback"
+    jwt_secret_key: str = "pisa-matriz-riesgos-session-secret-key-2026-secure"
+    jwt_algorithm: str = "HS256"
+    jwt_expire_minutes: int = 480
+
     @property
     def cors_origins_list(self) -> list[str]:
         return [x.strip() for x in self.cors_origins.split(",") if x.strip()]

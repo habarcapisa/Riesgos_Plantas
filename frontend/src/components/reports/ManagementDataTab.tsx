@@ -20,6 +20,8 @@ import { SORT_RULES } from "../../domain/sortRules";
 import { SortRuleNote } from "../SortRuleNote";
 import { ManagementDataTable } from "./ManagementDataTable";
 import { exportBusinessRulesPdf } from "./BusinessRulesPdf";
+import { BusinessRulesPopover } from "../BusinessRulesPopover";
+import { useAuth } from "../../context/AuthContext";
 
 const REPORT_CATEGORIES = ["Establecimiento", "Producto", "Regulatorio"] as const;
 
@@ -97,6 +99,10 @@ const STATE_LABELS: Record<string, string> = {
 // Esta es la funcion principal de donde se extrae la información
 // Row: 
 export function ExecutiveExportPanel({ rows, plants, kpis, activeFilterLabels, n1Data }: Props) {
+  const { hasPermission } = useAuth();
+  const canExportPdf = hasPermission("export_pdf");
+  const canViewCnc = hasPermission("view_costo_calidad");
+
   const [exporting, setExporting] = useState<ExportKind>(null);
   const [exportError, setExportError] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -104,14 +110,18 @@ export function ExecutiveExportPanel({ rows, plants, kpis, activeFilterLabels, n
   const cncKpisRef = useRef<CncKpiItem[]>([]);
 
   useEffect(() => {
-    getCostoCalidad("")
-      .then((res) => {
-        if (res && res.costo_no_calidad_kpis) {
-          cncKpisRef.current = res.costo_no_calidad_kpis;
-        }
-      })
-      .catch((err) => console.warn("Pre-carga de Costo de Calidad falló:", err));
-  }, []);
+    if (canViewCnc) {
+      getCostoCalidad("")
+        .then((res) => {
+          if (res && res.costo_no_calidad_kpis) {
+            cncKpisRef.current = res.costo_no_calidad_kpis;
+          }
+        })
+        .catch((err) => console.warn("Pre-carga de Costo de Calidad falló:", err));
+    } else {
+      cncKpisRef.current = [];
+    }
+  }, [canViewCnc]);
 
   const regulatoryUnavailable = useMemo(() => hasRegulatoryFallback(plants), [plants]);
   const cutLabel = useMemo(() => buildCutLabel(rows, plants), [plants, rows]);
@@ -200,23 +210,20 @@ export function ExecutiveExportPanel({ rows, plants, kpis, activeFilterLabels, n
   return (
     <div style={{ marginLeft: "auto", display: "flex", alignItems: "center" }}>
       <div className="report-export-actions" style={{ display: "flex", gap: "10px" }}>
-        {/* <button
-          className="secondary-button"
-          disabled={exporting !== null}
-          onClick={() => runExport("rules")}
-          type="button"
-          title="Ver reglas de negocio utilizadas en PDF"
-          style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
-        >
-          <BookOpen size={16} />
-          {exporting === "rules" ? "Abriendo reglas..." : "Reglas de negocio"}
-        </button> */}
+        <BusinessRulesPopover buttonText="Reglas de negocio" />
         <button
           className="primary-button"
-          disabled={exporting !== null}
+          disabled={exporting !== null || !canExportPdf}
           onClick={handleOpenPdfModal}
           type="button"
-          style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+          title={canExportPdf ? "Descargar informe ejecutivo oficial en PDF" : "Tu rol actual no tiene permisos para exportar PDF (Requiere Gestor, Calidad Corp. o Administrador)"}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "6px",
+            opacity: canExportPdf ? 1 : 0.5,
+            cursor: canExportPdf ? "pointer" : "not-allowed"
+          }}
         >
           <FileText size={16} />
           {exporting === "pdf" ? "Generando PDF..." : "Descargar PDF ejecutivo"}
@@ -502,16 +509,7 @@ export function ManagementDataTab({ rows, plants, kpis, activeFilterLabels, n1Da
           </p>
         </div>
         <div className="report-export-actions" style={{ display: "flex", gap: "10px" }}>
-          {/* <button
-            className="secondary-button"
-            disabled={exporting !== null}
-            onClick={() => runExport("rules")}
-            type="button"
-            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
-          >
-            <BookOpen size={16} />
-            {exporting === "rules" ? "Abriendo reglas..." : "Reglas de negocio"}
-          </button> */}
+          <BusinessRulesPopover buttonText="Reglas de negocio" />
           <button
             className="secondary-button"
             disabled={exporting !== null}
