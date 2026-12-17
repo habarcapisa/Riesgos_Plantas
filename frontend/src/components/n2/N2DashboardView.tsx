@@ -157,24 +157,27 @@ export function N2DashboardView({ filters, n1Data }: N2DashboardViewProps) {
   }, [filters, showTopPriority, selectedUnidadNegocio, selectedRiskLevel]);
 
   return (
-    <main className="main dashboard-main" style={{ padding: "24px" }}>
-      <header className="page-header executive-header" style={{ padding: "20px 24px", minHeight: "auto", borderRadius: "12px", alignItems: "center", marginBottom: "24px" }}>
-        <div>
-          <p className="eyebrow" style={{ marginBottom: "4px", fontSize: "11px" }}>MONITOR OPERATIVO</p>
-          <h1 style={{ margin: 0, fontSize: "24px" }}>Proyectos Estratégicos (N2)</h1>
+    <main className="main dashboard-main" style={{ padding: "16px 24px" }}>
+      {/* Barra Unificada de Título y Controles N2 */}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px", flexWrap: "wrap", gap: "10px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <h1 style={{ margin: 0, fontSize: "17px", fontWeight: "800", color: "#0f172a", letterSpacing: "-0.01em" }}>
+            Proyectos Estratégicos (N2)
+          </h1>
         </div>
-        <div className="header-actions" style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+
+        <div className="header-actions" style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
           {availableUnidadesNegocio.length > 0 && (
             <div style={{
               display: "flex",
               alignItems: "center",
-              gap: "4px",
+              gap: "3px",
               background: "#f1f5f9",
-              padding: "3px 4px",
-              borderRadius: "20px",
+              padding: "2px 4px",
+              borderRadius: "16px",
               border: "1px solid #e2e8f0"
             }}>
-              <span style={{ fontSize: "11px", fontWeight: "600", color: "#64748b", paddingLeft: "8px", paddingRight: "4px" }}>
+              <span style={{ fontSize: "11px", fontWeight: "600", color: "#64748b", paddingLeft: "6px", paddingRight: "4px" }}>
                 Unidad de Negocio:
               </span>
               <button
@@ -184,10 +187,10 @@ export function N2DashboardView({ filters, n1Data }: N2DashboardViewProps) {
                   color: selectedUnidadNegocio === "all" ? "#0f172a" : "#64748b",
                   boxShadow: selectedUnidadNegocio === "all" ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
                   border: "none",
-                  fontSize: "12px",
+                  fontSize: "11px",
                   fontWeight: selectedUnidadNegocio === "all" ? "700" : "500",
-                  padding: "4px 10px",
-                  borderRadius: "14px",
+                  padding: "3px 8px",
+                  borderRadius: "12px",
                   cursor: "pointer",
                   transition: "all 0.2s"
                 }}
@@ -205,10 +208,10 @@ export function N2DashboardView({ filters, n1Data }: N2DashboardViewProps) {
                       color: isSelected ? "#1e40af" : "#64748b",
                       boxShadow: isSelected ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
                       border: "none",
-                      fontSize: "12px",
+                      fontSize: "11px",
                       fontWeight: isSelected ? "700" : "500",
-                      padding: "4px 10px",
-                      borderRadius: "14px",
+                      padding: "3px 8px",
+                      borderRadius: "12px",
                       cursor: "pointer",
                       transition: "all 0.2s"
                     }}
@@ -226,23 +229,25 @@ export function N2DashboardView({ filters, n1Data }: N2DashboardViewProps) {
               background: showTopPriority ? "#fee2e2" : "transparent",
               border: `1px solid ${showTopPriority ? "#ef4444" : "#cbd5e1"}`,
               color: showTopPriority ? "#b91c1c" : "var(--d4ia-gris-texto)",
-              fontSize: "12px",
+              fontSize: "11px",
               fontWeight: "600",
-              padding: "6px 12px",
-              borderRadius: "20px",
+              padding: "4px 10px",
+              borderRadius: "16px",
               cursor: "pointer",
               display: "flex",
               alignItems: "center",
-              gap: "6px",
+              gap: "5px",
               transition: "all 0.2s"
             }}
             title="Filtra proyectos con más de 4 impactos confirmados (Sí)"
           >
-            {showTopPriority && <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#ef4444" }}></span>}
+            {showTopPriority && <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#ef4444" }}></span>}
             Máxima Prioridad
           </button>
+
+          <N2ProyectosInfoTooltip />
         </div>
-      </header>
+      </div>
       {loading ? (
         <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "50vh" }}>
           <div className="spinner"></div><span style={{ marginLeft: "10px" }}>Cargando proyectos (N2)...</span>
@@ -257,13 +262,13 @@ export function N2DashboardView({ filters, n1Data }: N2DashboardViewProps) {
               </div>
             </div>
           )}
-          <div style={{ display: "flex", flexDirection: "column", gap: "24px", width: "100%", opacity: isFiltering ? 0.6 : 1, transition: "opacity 0.3s ease", pointerEvents: isFiltering ? "none" : "auto", minHeight: "400px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "16px", width: "100%", opacity: isFiltering ? 0.6 : 1, transition: "opacity 0.3s ease", pointerEvents: isFiltering ? "none" : "auto", minHeight: "400px" }}>
             
-            {/* KPI Summary Cards */}
+            {/* KPI Summary Cards Compactas */}
             <div style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: "16px",
+              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gap: "12px",
               width: "100%"
             }}>
               {/* Card Total */}
@@ -271,30 +276,30 @@ export function N2DashboardView({ filters, n1Data }: N2DashboardViewProps) {
                 onClick={() => setSelectedRiskLevel("all")}
                 style={{
                   background: "white",
-                  borderRadius: "12px",
+                  borderRadius: "10px",
                   border: `2px solid ${selectedRiskLevel === "all" ? "#3b82f6" : "var(--border-soft, #e2e8f0)"}`,
-                  padding: "16px 20px",
-                  boxShadow: selectedRiskLevel === "all" ? "0 4px 12px rgba(59, 130, 246, 0.12)" : "0 2px 6px rgba(0,0,0,0.03)",
+                  padding: "10px 14px",
+                  boxShadow: selectedRiskLevel === "all" ? "0 3px 8px rgba(59, 130, 246, 0.12)" : "0 1px 3px rgba(0,0,0,0.02)",
                   display: "flex",
                   flexDirection: "column",
-                  gap: "6px",
+                  gap: "4px",
                   cursor: "pointer",
                   transition: "all 0.2s ease"
                 }}
                 title="Mostrar todos los niveles de riesgo"
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                  <span style={{ fontSize: "10.5px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                     Total Proyectos
                   </span>
-                  <span style={{ background: "#f1f5f9", color: "#334155", fontSize: "11px", fontWeight: "600", padding: "2px 8px", borderRadius: "10px" }}>
+                  <span style={{ background: "#f1f5f9", color: "#334155", fontSize: "10px", fontWeight: "600", padding: "1px 6px", borderRadius: "8px" }}>
                     100%
                   </span>
                 </div>
-                <div style={{ fontSize: "28px", fontWeight: "800", color: "#0f172a", lineHeight: "1.1" }}>
+                <div style={{ fontSize: "22px", fontWeight: "800", color: "#0f172a", lineHeight: "1.1" }}>
                   {riskCounts.totalUnique}
                 </div>
-                <div style={{ fontSize: "12px", color: "#64748b", fontWeight: "500" }}>
+                <div style={{ fontSize: "11px", color: "#64748b", fontWeight: "500" }}>
                   {riskCounts.totalRows} {riskCounts.totalRows === 1 ? "proyecto en plantas" : "proyectos en plantas"}
                 </div>
               </div>
@@ -304,33 +309,33 @@ export function N2DashboardView({ filters, n1Data }: N2DashboardViewProps) {
                 onClick={() => setSelectedRiskLevel(selectedRiskLevel === "critico" ? "all" : "critico")}
                 style={{
                   background: "white",
-                  borderRadius: "12px",
+                  borderRadius: "10px",
                   border: `2px solid ${selectedRiskLevel === "critico" ? "#ef4444" : "var(--border-soft, #e2e8f0)"}`,
-                  padding: "16px 20px",
-                  boxShadow: selectedRiskLevel === "critico" ? "0 4px 12px rgba(239, 68, 68, 0.12)" : "0 2px 6px rgba(0,0,0,0.03)",
+                  padding: "10px 14px",
+                  boxShadow: selectedRiskLevel === "critico" ? "0 3px 8px rgba(239, 68, 68, 0.12)" : "0 1px 3px rgba(0,0,0,0.02)",
                   display: "flex",
                   flexDirection: "column",
-                  gap: "6px",
+                  gap: "4px",
                   cursor: "pointer",
                   transition: "all 0.2s ease"
                 }}
                 title="Filtrar solo proyectos con Riesgo Crítico"
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                    <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#ef4444", display: "inline-block" }} />
-                    <span style={{ fontSize: "11px", fontWeight: "700", color: "#b91c1c", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                    <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#ef4444", display: "inline-block" }} />
+                    <span style={{ fontSize: "10.5px", fontWeight: "700", color: "#b91c1c", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                       Riesgo Crítico
                     </span>
                   </div>
-                  <span style={{ background: "#fee2e2", color: "#b91c1c", fontSize: "11px", fontWeight: "700", padding: "2px 8px", borderRadius: "10px" }}>
+                  <span style={{ background: "#fee2e2", color: "#b91c1c", fontSize: "10px", fontWeight: "700", padding: "1px 6px", borderRadius: "8px" }}>
                     {riskCounts.criticoPct}%
                   </span>
                 </div>
-                <div style={{ fontSize: "28px", fontWeight: "800", color: "#b91c1c", lineHeight: "1.1" }}>
+                <div style={{ fontSize: "22px", fontWeight: "800", color: "#b91c1c", lineHeight: "1.1" }}>
                   {riskCounts.criticoUnique}
                 </div>
-                <div style={{ fontSize: "12px", color: "#64748b", fontWeight: "500" }}>
+                <div style={{ fontSize: "11px", color: "#64748b", fontWeight: "500" }}>
                   {riskCounts.criticoRows} {riskCounts.criticoRows === 1 ? "proyecto en plantas" : "proyectos en plantas"}
                 </div>
               </div>
@@ -340,33 +345,33 @@ export function N2DashboardView({ filters, n1Data }: N2DashboardViewProps) {
                 onClick={() => setSelectedRiskLevel(selectedRiskLevel === "mayor" ? "all" : "mayor")}
                 style={{
                   background: "white",
-                  borderRadius: "12px",
+                  borderRadius: "10px",
                   border: `2px solid ${selectedRiskLevel === "mayor" ? "#f97316" : "var(--border-soft, #e2e8f0)"}`,
-                  padding: "16px 20px",
-                  boxShadow: selectedRiskLevel === "mayor" ? "0 4px 12px rgba(249, 115, 22, 0.12)" : "0 2px 6px rgba(0,0,0,0.03)",
+                  padding: "10px 14px",
+                  boxShadow: selectedRiskLevel === "mayor" ? "0 3px 8px rgba(249, 115, 22, 0.12)" : "0 1px 3px rgba(0,0,0,0.02)",
                   display: "flex",
                   flexDirection: "column",
-                  gap: "6px",
+                  gap: "4px",
                   cursor: "pointer",
                   transition: "all 0.2s ease"
                 }}
                 title="Filtrar solo proyectos con Riesgo Mayor"
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                    <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#f97316", display: "inline-block" }} />
-                    <span style={{ fontSize: "11px", fontWeight: "700", color: "#c2410c", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                    <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#f97316", display: "inline-block" }} />
+                    <span style={{ fontSize: "10.5px", fontWeight: "700", color: "#c2410c", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                       Riesgo Mayor
                     </span>
                   </div>
-                  <span style={{ background: "#ffedd5", color: "#c2410c", fontSize: "11px", fontWeight: "700", padding: "2px 8px", borderRadius: "10px" }}>
+                  <span style={{ background: "#ffedd5", color: "#c2410c", fontSize: "10px", fontWeight: "700", padding: "1px 6px", borderRadius: "8px" }}>
                     {riskCounts.mayorPct}%
                   </span>
                 </div>
-                <div style={{ fontSize: "28px", fontWeight: "800", color: "#c2410c", lineHeight: "1.1" }}>
+                <div style={{ fontSize: "22px", fontWeight: "800", color: "#c2410c", lineHeight: "1.1" }}>
                   {riskCounts.mayorUnique}
                 </div>
-                <div style={{ fontSize: "12px", color: "#64748b", fontWeight: "500" }}>
+                <div style={{ fontSize: "11px", color: "#64748b", fontWeight: "500" }}>
                   {riskCounts.mayorRows} {riskCounts.mayorRows === 1 ? "proyecto en plantas" : "proyectos en plantas"}
                 </div>
               </div>
@@ -376,40 +381,36 @@ export function N2DashboardView({ filters, n1Data }: N2DashboardViewProps) {
                 onClick={() => setSelectedRiskLevel(selectedRiskLevel === "menor" ? "all" : "menor")}
                 style={{
                   background: "white",
-                  borderRadius: "12px",
+                  borderRadius: "10px",
                   border: `2px solid ${selectedRiskLevel === "menor" ? "#22c55e" : "var(--border-soft, #e2e8f0)"}`,
-                  padding: "16px 20px",
-                  boxShadow: selectedRiskLevel === "menor" ? "0 4px 12px rgba(34, 197, 94, 0.12)" : "0 2px 6px rgba(0,0,0,0.03)",
+                  padding: "10px 14px",
+                  boxShadow: selectedRiskLevel === "menor" ? "0 3px 8px rgba(34, 197, 94, 0.12)" : "0 1px 3px rgba(0,0,0,0.02)",
                   display: "flex",
                   flexDirection: "column",
-                  gap: "6px",
+                  gap: "4px",
                   cursor: "pointer",
                   transition: "all 0.2s ease"
                 }}
                 title="Filtrar solo proyectos con Riesgo Menor"
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                    <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#22c55e", display: "inline-block" }} />
-                    <span style={{ fontSize: "11px", fontWeight: "700", color: "#15803d", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                    <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#22c55e", display: "inline-block" }} />
+                    <span style={{ fontSize: "10.5px", fontWeight: "700", color: "#15803d", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                       Riesgo Menor
                     </span>
                   </div>
-                  <span style={{ background: "#dcfce7", color: "#15803d", fontSize: "11px", fontWeight: "700", padding: "2px 8px", borderRadius: "10px" }}>
+                  <span style={{ background: "#dcfce7", color: "#15803d", fontSize: "10px", fontWeight: "700", padding: "1px 6px", borderRadius: "8px" }}>
                     {riskCounts.menorPct}%
                   </span>
                 </div>
-                <div style={{ fontSize: "28px", fontWeight: "800", color: "#15803d", lineHeight: "1.1" }}>
+                <div style={{ fontSize: "22px", fontWeight: "800", color: "#15803d", lineHeight: "1.1" }}>
                   {riskCounts.menorUnique}
                 </div>
-                <div style={{ fontSize: "12px", color: "#64748b", fontWeight: "500" }}>
+                <div style={{ fontSize: "11px", color: "#64748b", fontWeight: "500" }}>
                   {riskCounts.menorRows} {riskCounts.menorRows === 1 ? "proyecto en plantas" : "proyectos en plantas"}
                 </div>
               </div>
-            </div>
-
-            <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", marginTop: "2px", marginBottom: "-8px" }}>
-              <N2ProyectosInfoTooltip />
             </div>
 
             <N2BubbleChart data={filteredData} />

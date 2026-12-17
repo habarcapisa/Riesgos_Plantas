@@ -408,30 +408,31 @@ export default function Dashboard() {
 
   return (
     <div className={`app-shell dashboard-shell ${filtersOpen ? "filters-open" : "filters-closed"}`}>
-      <aside className="sidebar top-bar-filters">
-        <div className="brand" style={{ display: "flex", alignItems: "center", gap: "32px" }}>
-          <img src={logoDaia} alt="DAIA Logo" className="brand-logo" style={{ height: '40px' }} />
+      <aside className="sidebar top-bar-filters" style={{ padding: "8px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", minHeight: "56px" }}>
+        {/* Lado Izquierdo: Logo + Nivel N1/N2 + Filtros */}
+        <div className="brand" style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "nowrap", flex: "1 1 auto", minWidth: 0 }}>
+          <img src={logoDaia} alt="DAIA Logo" className="brand-logo" style={{ height: '34px', flexShrink: 0 }} />
           
-          <div className="level-switcher" style={{ display: "flex", background: "var(--bg-deep)", borderRadius: "8px", padding: "4px", border: "1px solid var(--border-soft)", boxShadow: "inset 0 1px 2px rgba(0,0,0,0.03)" }}>
+          <div className="level-switcher" style={{ display: "flex", background: "var(--bg-deep)", borderRadius: "8px", padding: "3px", border: "1px solid var(--border-soft)", boxShadow: "inset 0 1px 2px rgba(0,0,0,0.03)", flexShrink: 0 }}>
             <button 
               className={`level-btn ${dashboardLevel === 'N1' ? 'active' : ''}`}
               onClick={() => setDashboardLevel('N1')}
-              style={{ padding: "6px 16px", borderRadius: "6px", border: "none", background: dashboardLevel === 'N1' ? "white" : "transparent", boxShadow: dashboardLevel === 'N1' ? "0 2px 4px rgba(0,0,0,0.05)" : "none", cursor: "pointer", fontWeight: dashboardLevel === 'N1' ? "bold" : "600", color: dashboardLevel === 'N1' ? "var(--d4ia-azul-click)" : "var(--d4ia-gris-texto)", fontSize: "13px", transition: "all 0.2s" }}
+              style={{ padding: "4px 12px", borderRadius: "6px", border: "none", background: dashboardLevel === 'N1' ? "white" : "transparent", boxShadow: dashboardLevel === 'N1' ? "0 2px 4px rgba(0,0,0,0.05)" : "none", cursor: "pointer", fontWeight: dashboardLevel === 'N1' ? "bold" : "600", color: dashboardLevel === 'N1' ? "var(--d4ia-azul-click)" : "var(--d4ia-gris-texto)", fontSize: "12px", transition: "all 0.2s" }}
             >
               N1 Ejecutivo
             </button>
             <button 
               className={`level-btn ${dashboardLevel === 'N2' ? 'active' : ''}`}
               onClick={() => setDashboardLevel('N2')}
-              style={{ padding: "6px 16px", borderRadius: "6px", border: "none", background: dashboardLevel === 'N2' ? "white" : "transparent", boxShadow: dashboardLevel === 'N2' ? "0 2px 4px rgba(0,0,0,0.05)" : "none", cursor: "pointer", fontWeight: dashboardLevel === 'N2' ? "bold" : "600", color: dashboardLevel === 'N2' ? "var(--d4ia-azul-click)" : "var(--d4ia-gris-texto)", fontSize: "13px", transition: "all 0.2s" }}
+              style={{ padding: "4px 12px", borderRadius: "6px", border: "none", background: dashboardLevel === 'N2' ? "white" : "transparent", boxShadow: dashboardLevel === 'N2' ? "0 2px 4px rgba(0,0,0,0.05)" : "none", cursor: "pointer", fontWeight: dashboardLevel === 'N2' ? "bold" : "600", color: dashboardLevel === 'N2' ? "var(--d4ia-azul-click)" : "var(--d4ia-gris-texto)", fontSize: "12px", transition: "all 0.2s" }}
             >
               N2 Operativo
             </button>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'nowrap' }}>
             <select 
-              style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid var(--border-soft)", background: "white", color: "var(--d4ia-gris-texto)", fontSize: "13px", outline: "none", minWidth: "200px", cursor: "pointer", fontWeight: "500", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }}
+              style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid var(--border-soft)", background: "white", color: "var(--d4ia-gris-texto)", fontSize: "12px", outline: "none", minWidth: "140px", maxWidth: "180px", cursor: "pointer", fontWeight: "500", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }}
               value={filters.unidad_operativa || ""}
               onChange={(e) => updateGlobalFilters({ unidad_operativa: e.target.value })}
             >
@@ -443,7 +444,7 @@ export default function Dashboard() {
               })}
             </select>
             <select 
-              style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid var(--border-soft)", background: "white", color: "var(--d4ia-gris-texto)", fontSize: "13px", outline: "none", minWidth: "200px", cursor: "pointer", fontWeight: "500", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }} 
+              style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid var(--border-soft)", background: "white", color: "var(--d4ia-gris-texto)", fontSize: "12px", outline: "none", minWidth: "140px", maxWidth: "180px", cursor: "pointer", fontWeight: "500", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }} 
               value={filters.planta || ""} 
               onChange={(e) => updateGlobalFilters({ planta: e.target.value })}
             > 
@@ -453,174 +454,167 @@ export default function Dashboard() {
               ))} 
             </select>
             <select 
-              style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid var(--border-soft)", background: "white", color: "var(--d4ia-gris-texto)", fontSize: "13px", outline: "none", minWidth: "220px", cursor: "pointer", fontWeight: "500", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }} 
+              style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid var(--border-soft)", background: "white", color: "var(--d4ia-gris-texto)", fontSize: "12px", outline: "none", minWidth: "150px", maxWidth: "190px", cursor: "pointer", fontWeight: "500", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }} 
               value={filters.director_planta || ""} 
               onChange={(e) => updateGlobalFilters({ director_planta: e.target.value })}
             > 
-              <option value="">Todos los directores de planta</option> 
+              <option value="">Todos los directores</option> 
               {directorOptions.map((dir: string) => ( 
                 <option key={dir} value={dir}>{dir}</option> 
               ))} 
             </select>
           </div>
         </div>
-        <div className="top-filters-container" style={{ flex: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '16px' }}>
-          <div style={{ flex: 1 }}>
-            {activeFilterChips.length > 0 && (
+
+        {/* Lado Derecho: Acciones Toolbar (PDF, Reglas, Admin, Perfil, Logout) en una sola fila */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+          {activeFilterChips.length > 0 && (
+            <div style={{ marginRight: "4px" }}>
               <ActiveFiltersBar chips={activeFilterChips} onClear={clearAllFilters} onRemove={removeFilterChip} />
-            )}
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', height: '100%' }}>
-            <ExecutiveExportPanel
-              activeFilterLabels={activeFilterChips.map((chip) => chip.label)}
-              kpis={kpis}
-              plants={filteredExecutivePlants}
-              rows={managementRows}
-              n1Data={n1GeneralData}
-            />
-
-            {/* Botón de Administración de Roles y Usuarios */}
-            {(currentUser.role === "ADMIN" || hasPermission("manage_users") || hasPermission("manage_roles") || hasPermission("view_audit_log")) && (
-              <button
-                onClick={() => setAdminModalOpen(true)}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  padding: "6px 12px",
-                  borderRadius: "8px",
-                  border: "1px solid var(--border-soft)",
-                  backgroundColor: "#f8fafc",
-                  color: "#0f172a",
-                  fontSize: "12px",
-                  fontWeight: "600",
-                  cursor: "pointer",
-                  boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
-                  transition: "all 0.15s",
-                }}
-                title="Panel de Administración de Usuarios, Roles y Auditoría"
-              >
-                <ShieldCheck size={14} color="#0284c7" />
-                <span>Administración</span>
-              </button>
-            )}
-
-            {/* Usuario activo y Logout */}
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", paddingLeft: "12px", borderLeft: "1px solid var(--border-soft)" }}>
-              <div
-                style={{
-                  width: "30px",
-                  height: "30px",
-                  borderRadius: "50%",
-                  backgroundColor: "#0284c7",
-                  color: "#ffffff",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontWeight: "700",
-                  fontSize: "12px",
-                  boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
-                }}
-                title={`Sesión activa: ${currentUser.name} (${currentUser.email})\nRol: ${currentUser.role}`}
-              >
-                {currentUser.name.charAt(0).toUpperCase()}
-              </div>
-
-              <div style={{ display: "flex", flexDirection: "column" }}>
-                <span style={{ fontSize: "11px", fontWeight: "700", color: "#1e293b", maxWidth: "120px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {currentUser.name.split(" ")[0]}
-                </span>
-                <span style={{ fontSize: "10px", color: "#64748b", fontWeight: "600" }}>
-                  {currentUser.role === "ADMIN" ? "👑 Admin" : currentUser.role}
-                </span>
-              </div>
-
-              <button
-                onClick={logout}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "4px",
-                  padding: "5px 9px",
-                  borderRadius: "6px",
-                  border: "1px solid #fecaca",
-                  backgroundColor: "#fff1f2",
-                  color: "#be123c",
-                  fontSize: "11px",
-                  fontWeight: "700",
-                  cursor: "pointer",
-                  marginLeft: "2px",
-                  boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
-                  transition: "all 0.15s",
-                }}
-                title="Cerrar sesión corporativa segura"
-              >
-                <LogOut size={12} />
-                <span>Salir</span>
-              </button>
             </div>
+          )}
+
+          <ExecutiveExportPanel
+            activeFilterLabels={activeFilterChips.map((chip) => chip.label)}
+            kpis={kpis}
+            plants={filteredExecutivePlants}
+            rows={managementRows}
+            n1Data={n1GeneralData}
+          />
+
+          {/* Botón de Administración de Roles y Usuarios */}
+          {(currentUser.role === "ADMIN" || hasPermission("manage_users") || hasPermission("manage_roles") || hasPermission("view_audit_log")) && (
+            <button
+              onClick={() => setAdminModalOpen(true)}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "5px",
+                padding: "6px 11px",
+                borderRadius: "8px",
+                border: "1px solid var(--border-soft)",
+                backgroundColor: "#f8fafc",
+                color: "#0f172a",
+                fontSize: "12px",
+                fontWeight: "600",
+                cursor: "pointer",
+                boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
+                transition: "all 0.15s",
+              }}
+              title="Panel de Administración de Usuarios, Roles y Auditoría"
+            >
+              <ShieldCheck size={14} color="#0284c7" />
+              <span>Administración</span>
+            </button>
+          )}
+
+          {/* Usuario activo y Logout */}
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", paddingLeft: "8px", borderLeft: "1px solid var(--border-soft)" }}>
+            <div
+              style={{
+                width: "28px",
+                height: "28px",
+                borderRadius: "50%",
+                backgroundColor: "#0284c7",
+                color: "#ffffff",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontWeight: "700",
+                fontSize: "11px",
+                boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
+              }}
+              title={`Sesión activa: ${currentUser.name} (${currentUser.email})\nRol: ${currentUser.role}`}
+            >
+              {currentUser.name.charAt(0).toUpperCase()}
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <span style={{ fontSize: "11px", fontWeight: "700", color: "#1e293b", maxWidth: "90px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                {currentUser.name.split(" ")[0]}
+              </span>
+              <span style={{ fontSize: "10px", color: "#64748b", fontWeight: "600" }}>
+                {currentUser.role === "ADMIN" ? "👑 Admin" : currentUser.role}
+              </span>
+            </div>
+
+            <button
+              onClick={logout}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "3px",
+                padding: "5px 8px",
+                borderRadius: "6px",
+                border: "1px solid #fecaca",
+                backgroundColor: "#fff1f2",
+                color: "#be123c",
+                fontSize: "11px",
+                fontWeight: "700",
+                cursor: "pointer",
+                boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
+                transition: "all 0.15s",
+              }}
+              title="Cerrar sesión corporativa segura"
+            >
+              <LogOut size={12} />
+              <span>Salir</span>
+            </button>
           </div>
         </div>
       </aside>
 
       {dashboardLevel === "N1" ? (
-      <main className="main dashboard-main" style={{ padding: "24px 32px" }}>
-        <header className="page-header executive-header" style={{ padding: "20px 24px", minHeight: "auto", borderRadius: "12px", alignItems: "center", marginBottom: "24px" }}>
-          <div>
-            <p className="eyebrow" style={{ marginBottom: "4px", fontSize: "11px" }}>MONITOR DE RIESGOS EN PLANTAS</p>
-            <h1 style={{ margin: 0, fontSize: "24px" }}>Estado actual por planta</h1>
-          </div>
-          <div className="header-actions">
-            <span className="date-pill" style={{ background: "transparent", border: "1px solid var(--border-soft)", color: "var(--d4ia-gris-texto)", fontSize: "12px", fontWeight: "600", padding: "6px 12px" }}>
+      <main className="main dashboard-main" style={{ padding: "16px 24px" }}>
+        {/* Barra Unificada de Título y Controles N1 */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px", flexWrap: "wrap", gap: "10px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <h1 style={{ margin: 0, fontSize: "17px", fontWeight: "800", color: "#0f172a", letterSpacing: "-0.01em" }}>
+              Estado actual por planta
+            </h1>
+            <span style={{ background: "#f8fafc", border: "1px solid var(--border-soft)", color: "var(--d4ia-gris-texto)", fontSize: "11px", fontWeight: "600", padding: "3px 10px", borderRadius: "12px" }}>
               Corte: {dashboardLevel === 'N1' ? (new Date().toLocaleDateString('es-MX', { month: 'long', year: 'numeric' })) : (cutLabel ? cutLabel.toLowerCase() : '')}
             </span>
           </div>
-        </header>
 
-
-
-
-
-
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            {n1View === 'matriz' && <MatrizExposicionInfoTooltip />}
+            <div style={{ display: "flex", background: "var(--bg-deep)", borderRadius: "8px", padding: "3px", border: "1px solid var(--border-soft)" }}>
+              <button 
+                onClick={() => setN1View('matriz')}
+                style={{ padding: "5px 14px", borderRadius: "6px", border: "none", background: n1View === 'matriz' ? "white" : "transparent", boxShadow: n1View === 'matriz' ? "0 2px 4px rgba(0,0,0,0.05)" : "none", cursor: "pointer", fontWeight: n1View === 'matriz' ? "bold" : "600", color: n1View === 'matriz' ? "var(--d4ia-azul-click)" : "var(--d4ia-gris-texto)", fontSize: "12px", transition: "all 0.2s" }}
+              >
+                Matriz de Exposición
+              </button>
+              <button 
+                onClick={() => setN1View('burbujas')}
+                style={{ padding: "5px 14px", borderRadius: "6px", border: "none", background: n1View === 'burbujas' ? "white" : "transparent", boxShadow: n1View === 'burbujas' ? "0 2px 4px rgba(0,0,0,0.05)" : "none", cursor: "pointer", fontWeight: n1View === 'burbujas' ? "bold" : "600", color: n1View === 'burbujas' ? "var(--d4ia-azul-click)" : "var(--d4ia-gris-texto)", fontSize: "12px", transition: "all 0.2s" }}
+              >
+                Gráfico de Burbujas
+              </button>
+            </div>
+          </div>
+        </div>
 
         {n1Loading ? (
-          <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "70vh" }}><div className="spinner"></div><span style={{ marginLeft: "10px" }}>Cargando...</span></div>
+          <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "60vh" }}><div className="spinner"></div><span style={{ marginLeft: "10px" }}>Cargando...</span></div>
         ) : (
-                      <>
-              <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
-                {n1View === 'matriz' && <MatrizExposicionInfoTooltip />}
-                <div style={{ display: "flex", background: "var(--bg-deep)", borderRadius: "8px", padding: "4px", border: "1px solid var(--border-soft)" }}>
-                  <button 
-                    onClick={() => setN1View('matriz')}
-                    style={{ padding: "6px 16px", borderRadius: "6px", border: "none", background: n1View === 'matriz' ? "white" : "transparent", boxShadow: n1View === 'matriz' ? "0 2px 4px rgba(0,0,0,0.05)" : "none", cursor: "pointer", fontWeight: n1View === 'matriz' ? "bold" : "600", color: n1View === 'matriz' ? "var(--d4ia-azul-click)" : "var(--d4ia-gris-texto)", fontSize: "13px", transition: "all 0.2s" }}
-                  >
-                    Matriz de Exposición
-                  </button>
-                  <button 
-                    onClick={() => setN1View('burbujas')}
-                    style={{ padding: "6px 16px", borderRadius: "6px", border: "none", background: n1View === 'burbujas' ? "white" : "transparent", boxShadow: n1View === 'burbujas' ? "0 2px 4px rgba(0,0,0,0.05)" : "none", cursor: "pointer", fontWeight: n1View === 'burbujas' ? "bold" : "600", color: n1View === 'burbujas' ? "var(--d4ia-azul-click)" : "var(--d4ia-gris-texto)", fontSize: "13px", transition: "all 0.2s" }}
-                  >
-                    Gráfico de Burbujas
-                  </button>
-                </div>
+          <>
+            <div style={{ display: "flex", gap: "18px", height: "calc(100vh - 250px)", minHeight: "450px", maxHeight: "600px", marginBottom: "20px" }}>
+              <div style={{ flex: "0 0 44%", minWidth: 0, height: "100%" }}>
+                <N1RankingTable data={filteredN1GeneralData} onRowClick={handlePlantSelect} />
               </div>
-              <div style={{ display: "flex", gap: "24px", height: "55vh", minHeight: "500px", marginBottom: "24px" }}>
-                <div style={{ flex: "1", minWidth: 0, height: "100%" }}>
-                  <N1RankingTable data={filteredN1GeneralData} onRowClick={handlePlantSelect} />
-                </div>
-                <div style={{ flex: "0 0 65%", minWidth: 0, height: "100%" }}>
-                  {n1View === 'matriz' ? (
-                    <N1Cuadrante data={filteredN1GeneralData} onPlantClick={handlePlantSelect} />
-                  ) : (
-                    <N1BubbleChart data={filteredN1GeneralData} onBubbleClick={handlePlantSelect} />
-                  )}
-                </div>
+              <div style={{ flex: "0 0 56%", minWidth: 0, height: "100%" }}>
+                {n1View === 'matriz' ? (
+                  <N1Cuadrante data={filteredN1GeneralData} onPlantClick={handlePlantSelect} />
+                ) : (
+                  <N1BubbleChart data={filteredN1GeneralData} onBubbleClick={handlePlantSelect} />
+                )}
               </div>
-              <N1PlantDetailPanel plant={selectedN1Plant} />
-            </>
+            </div>
+            <N1PlantDetailPanel plant={selectedN1Plant} />
+          </>
         )}
-
-
       </main>
       ) : (
         <N2DashboardView filters={filters} n1Data={n1GeneralData} />
