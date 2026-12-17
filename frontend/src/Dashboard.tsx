@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Filter, RotateCcw, SlidersHorizontal, X, ChevronLeft, ChevronRight, LogOut } from "lucide-react";
+import { Filter, RotateCcw, SlidersHorizontal, X, ChevronLeft, ChevronRight, LogOut, ShieldCheck } from "lucide-react";
 import { getCurrentRisks, getExecutiveMap, getKpis, getPlantBubbleDetail, getPlantHistory } from "./api/risks";
 import { InfoTooltip } from "./components/InfoTooltip";
 import { PlantRiskDetailPanel } from "./components/PlantRiskDetailPanel";
@@ -15,6 +15,7 @@ import { N1Cuadrante } from "./components/n1/N1Cuadrante";
 import { N1BubbleChart } from "./components/n1/N1BubbleChart";
 import { N1RankingTable } from "./components/n1/N1RankingTable";
 import { N1PlantDetailPanel } from "./components/n1/N1PlantDetailPanel";
+import { AdminPanelModal } from "./components/admin/AdminPanelModal";
 import { useAuth } from "./context/AuthContext";
 
 import { getN1GeneralMap } from "./api/risks";
@@ -105,7 +106,8 @@ type PlantPriorityRow = PlantPriorityItem & {
 import logoDaia from './assets/logo-DAIA.png';
 
 export default function Dashboard() {
-  const { currentUser, logout } = useAuth();
+  const { currentUser, logout, hasPermission } = useAuth();
+  const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [allRisks, setAllRisks] = useState<RiskRecord[]>([]);
   const [filters, setFilters] = useState<DashboardFilters>(EMPTY_FILTERS);
   const [selectedRisk, setSelectedRisk] = useState<RiskRecord | null>(null);
@@ -476,6 +478,32 @@ export default function Dashboard() {
               n1Data={n1GeneralData}
             />
 
+            {/* Botón de Administración de Roles y Usuarios */}
+            {(currentUser.role === "ADMIN" || hasPermission("manage_users") || hasPermission("manage_roles") || hasPermission("view_audit_log")) && (
+              <button
+                onClick={() => setAdminModalOpen(true)}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  padding: "6px 12px",
+                  borderRadius: "8px",
+                  border: "1px solid var(--border-soft)",
+                  backgroundColor: "#f8fafc",
+                  color: "#0f172a",
+                  fontSize: "12px",
+                  fontWeight: "600",
+                  cursor: "pointer",
+                  boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
+                  transition: "all 0.15s",
+                }}
+                title="Panel de Administración de Usuarios, Roles y Auditoría"
+              >
+                <ShieldCheck size={14} color="#0284c7" />
+                <span>Administración</span>
+              </button>
+            )}
+
             {/* Usuario activo y Logout */}
             <div style={{ display: "flex", alignItems: "center", gap: "8px", paddingLeft: "12px", borderLeft: "1px solid var(--border-soft)" }}>
               <div
@@ -575,15 +603,15 @@ export default function Dashboard() {
                 </div>
               </div>
               <div style={{ display: "flex", gap: "24px", height: "55vh", minHeight: "500px", marginBottom: "24px" }}>
+                <div style={{ flex: "1", minWidth: 0, height: "100%" }}>
+                  <N1RankingTable data={filteredN1GeneralData} onRowClick={handlePlantSelect} />
+                </div>
                 <div style={{ flex: "0 0 65%", minWidth: 0, height: "100%" }}>
                   {n1View === 'matriz' ? (
                     <N1Cuadrante data={filteredN1GeneralData} onPlantClick={handlePlantSelect} />
                   ) : (
                     <N1BubbleChart data={filteredN1GeneralData} onBubbleClick={handlePlantSelect} />
                   )}
-                </div>
-                <div style={{ flex: "1", minWidth: 0, height: "100%" }}>
-                  <N1RankingTable data={filteredN1GeneralData} onRowClick={handlePlantSelect} />
                 </div>
               </div>
               <N1PlantDetailPanel plant={selectedN1Plant} />
@@ -627,6 +655,13 @@ export default function Dashboard() {
       )}
 
       {selectedRisk && <RiskSidePanel risk={selectedRisk} onClose={() => setSelectedRisk(null)} />}
+
+      <AdminPanelModal
+        isOpen={adminModalOpen}
+        onClose={() => setAdminModalOpen(false)}
+        allAvailablePlants={filterOptions.plantas.map((p: any) => typeof p === 'string' ? p : p.value)}
+        allAvailableUnits={filterOptions.unidadesOperativas.map((u: any) => typeof u === 'string' ? u : u.value)}
+      />
     </div>
   );
 }
