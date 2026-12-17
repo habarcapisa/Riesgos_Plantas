@@ -32,15 +32,37 @@ export interface VerifySessionResponse {
   permissions: Record<string, boolean>;
 }
 
+export interface AuthResultResponse {
+  sessionToken: string;
+  user: UserProfile;
+  permissions: Record<string, boolean>;
+}
+
 export async function getMicrosoftLoginUrl(): Promise<LoginUrlResponse> {
   const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
   const redirectUri = isLocal
     ? `http://localhost:8011/api/auth/callback`
-    : `https://riesgos-plantas.careapp.app/api/auth/callback`;
+    : `https://riesgos-plantas.careapp.app/`;
 
   const res = await fetch(`${EFFECTIVE_URL}/api/auth/login-url?redirect_uri=${encodeURIComponent(redirectUri)}`);
   if (!res.ok) {
     throw new Error(`Error al obtener URL de login: ${res.statusText}`);
+  }
+  return res.json();
+}
+
+export async function exchangeAuthCode(code: string, redirectUri?: string): Promise<AuthResultResponse> {
+  const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+  const effectiveRedirectUri = redirectUri || (isLocal ? `http://localhost:8011/api/auth/callback` : `https://riesgos-plantas.careapp.app/`);
+
+  const res = await fetch(`${EFFECTIVE_URL}/api/auth/exchange-code`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code, redirect_uri: effectiveRedirectUri }),
+  });
+  if (!res.ok) {
+    const errData = await res.json().catch(() => ({}));
+    throw new Error(errData.detail || `Error al canjear código: ${res.statusText}`);
   }
   return res.json();
 }

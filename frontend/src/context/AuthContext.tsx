@@ -18,7 +18,7 @@ import {
   fetchAuditLogs,
   logAuditEvent as apiLogAuditEvent,
 } from "../api/admin";
-import { getMicrosoftLoginUrl, verifySession, logoutSession } from "../api/auth";
+import { getMicrosoftLoginUrl, verifySession, logoutSession, exchangeAuthCode } from "../api/auth";
 
 export type UserProfile = {
   id: string;
@@ -227,8 +227,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       try {
         setAuthLoading(true);
 
-        // 1. Verificar si hay un token o error en la URL (retorno de OAuth)
+        // 1. Verificar si hay un código, token o error en la URL (retorno de OAuth)
         const urlParams = new URLSearchParams(window.location.search);
+        const urlCode = urlParams.get("code");
         const urlToken = urlParams.get("auth_token") || urlParams.get("token");
         const urlError = urlParams.get("auth_error") || urlParams.get("error");
 
@@ -239,6 +240,41 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setIsAuthenticated(false);
           setAuthLoading(false);
           return;
+        }
+
+        // Si Microsoft redirige a la raíz con ?code=...
+        if (urlCode) {
+          try {
+            const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+            const effectiveRedirectUri = isLocal
+              ? `http://localhost:8011/api/auth/callback`
+              : `https://riesgos-plantas.careapp.app/`;
+            const authResult = await exchangeAuthCode(urlCode, effectiveRedirectUri);
+            if (authResult && authResult.sessionToken && authResult.user) {
+              localStorage.setItem(STORAGE_KEY_TOKEN, authResult.sessionToken);
+              window.history.replaceState({}, document.title, window.location.pathname);
+              const activeUser = mapBackendUserToFrontend(authResult.user);
+              setCurrentUserId(activeUser.id);
+              setUsers((prev) => {
+                const exists = prev.some((u) => u.email.toLowerCase() === activeUser.email.toLowerCase());
+                if (exists) {
+                  return prev.map((u) => (u.email.toLowerCase() === activeUser.email.toLowerCase() ? activeUser : u));
+                }
+                return [activeUser, ...prev];
+              });
+              setIsAuthenticated(true);
+              setAuthError(null);
+              await reloadRbacData();
+              return;
+            }
+          } catch (codeErr: any) {
+            console.error("Error al canjear código de autorización:", codeErr);
+            window.history.replaceState({}, document.title, window.location.pathname);
+            setAuthError(codeErr.message || "Error al autenticar con Microsoft.");
+            setIsAuthenticated(false);
+            setAuthLoading(false);
+            return;
+          }
         }
 
         let tokenToVerify = urlToken;

@@ -24,6 +24,34 @@ class LogoutRequest(BaseModel):
     email: Optional[str] = None
 
 
+class ExchangeCodeRequest(BaseModel):
+    code: str
+    redirect_uri: Optional[str] = None
+
+
+@router.post("/exchange-code")
+def exchange_code(payload: ExchangeCodeRequest):
+    """
+    Canjea el código de autorización devuelto al frontend por un token de sesión.
+    """
+    redirect_uri = payload.redirect_uri or settings.default_redirect_uri
+    try:
+        user_info = exchange_code_for_user_info(code=payload.code, redirect_uri=redirect_uri)
+        auth_result = authenticate_and_authorize_user(
+            email=user_info["email"],
+            display_name=user_info["displayName"]
+        )
+        return auth_result
+    except PermissionError as pe:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(pe))
+    except Exception as ex:
+        print(f"[AUTH ERROR] Error al canjear código: {ex}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Error durante el proceso de autenticación: {str(ex)}"
+        )
+
+
 @router.get("/login-url")
 def get_login_url(
     request: Request,

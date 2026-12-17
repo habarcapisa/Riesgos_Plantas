@@ -35,7 +35,7 @@ class Settings(BaseSettings):
     ms_tenant_id: str = "c69af4b4-d53d-465a-bdcf-7041701dc879"
     ms_client_id: str = "e9b05834-91d6-40ff-a12d-ff7889826f3f"
     ms_client_secret: str = ""
-    default_redirect_uri: str = "https://riesgos-plantas.careapp.app/api/auth/callback"
+    default_redirect_uri: str = "https://riesgos-plantas.careapp.app/"
     local_redirect_uri: str = "http://localhost:8011/api/auth/callback"
     jwt_secret_key: str = "pisa-matriz-riesgos-session-secret-key-2026-secure"
     jwt_algorithm: str = "HS256"
