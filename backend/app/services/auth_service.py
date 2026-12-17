@@ -1,4 +1,5 @@
 import json
+import os
 import time
 import urllib.parse
 from datetime import datetime, timedelta
@@ -17,38 +18,37 @@ _secret_cached_at: float = 0
 
 def get_oauth_credentials() -> Dict[str, str]:
     """
-    Obtiene las credenciales de Microsoft Entra ID desde GCP Secret Manager.
-    Utiliza fallback transparente a settings en desarrollo o si hay problemas de red.
+    Obtiene las credenciales de Microsoft Entra ID desde GCP Secret Manager o variables de entorno.
     """
     global _cached_secret, _secret_cached_at
     now = time.time()
-    if _cached_secret and (now - _secret_cached_at < 300):
+    if _cached_secret and (now - _secret_cached_at < 300) and _cached_secret.get("client_secret"):
         return _cached_secret
+
+    client_secret = os.environ.get("MS_CLIENT_SECRET") or os.environ.get("VALUE_SECRET") or settings.ms_client_secret
+    tenant_id = os.environ.get("MS_TENANT_ID") or settings.ms_tenant_id or "c69af4b4-d53d-465a-bdcf-7041701dc879"
+    client_id = os.environ.get("MS_CLIENT_ID") or settings.ms_client_id or "e9b05834-91d6-40ff-a12d-ff7889826f3f"
 
     try:
         client = secretmanager.SecretManagerServiceClient()
         name = settings.secret_manager_resource_id
-        response = client.access_secret_version(request={"name": name}, timeout=5.0)
+        response = client.access_secret_version(request={"name": name}, timeout=8.0)
         payload = response.payload.data.decode("UTF-8")
         data = json.loads(payload)
-        creds = {
-            "tenant_id": data.get("tenant_id") or settings.ms_tenant_id,
-            "client_id": data.get("client_id") or settings.ms_client_id,
-            "client_secret": data.get("value_secret") or data.get("client_secret") or settings.ms_client_secret,
-        }
-        _cached_secret = creds
-        _secret_cached_at = now
-        return creds
+        tenant_id = data.get("tenant_id") or tenant_id
+        client_id = data.get("client_id") or client_id
+        client_secret = data.get("value_secret") or data.get("client_secret") or client_secret
     except Exception as e:
-        # Fallback a settings si Secret Manager no está disponible directamente
-        creds = {
-            "tenant_id": settings.ms_tenant_id,
-            "client_id": settings.ms_client_id,
-            "client_secret": settings.ms_client_secret,
-        }
-        _cached_secret = creds
-        _secret_cached_at = now
-        return creds
+        print(f"[AUTH SECRET MANAGER NOTICE] No se pudo leer directamente de Secret Manager ({e}). Usando configuración por defecto/entorno.")
+
+    creds = {
+        "tenant_id": tenant_id,
+        "client_id": client_id,
+        "client_secret": client_secret,
+    }
+    _cached_secret = creds
+    _secret_cached_at = now
+    return creds
 
 
 def get_microsoft_auth_url(redirect_uri: str, state: str = "state") -> str:
