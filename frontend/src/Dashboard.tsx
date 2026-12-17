@@ -15,6 +15,7 @@ import { N1Cuadrante } from "./components/n1/N1Cuadrante";
 import { N1BubbleChart } from "./components/n1/N1BubbleChart";
 import { N1RankingTable } from "./components/n1/N1RankingTable";
 import { N1PlantDetailPanel } from "./components/n1/N1PlantDetailPanel";
+import { MatrizExposicionInfoTooltip } from "./components/n1/MatrizExposicionInfoTooltip";
 import { AdminPanelModal } from "./components/admin/AdminPanelModal";
 import { useAuth } from "./context/AuthContext";
 
@@ -586,7 +587,8 @@ export default function Dashboard() {
           <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "70vh" }}><div className="spinner"></div><span style={{ marginLeft: "10px" }}>Cargando...</span></div>
         ) : (
                       <>
-              <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "16px" }}>
+              <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
+                {n1View === 'matriz' && <MatrizExposicionInfoTooltip />}
                 <div style={{ display: "flex", background: "var(--bg-deep)", borderRadius: "8px", padding: "4px", border: "1px solid var(--border-soft)" }}>
                   <button 
                     onClick={() => setN1View('matriz')}
