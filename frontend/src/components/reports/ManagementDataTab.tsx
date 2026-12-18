@@ -209,8 +209,8 @@ export function ExecutiveExportPanel({ rows, plants, kpis, activeFilterLabels, n
 
   return (
     <div style={{ marginLeft: "auto", display: "flex", alignItems: "center" }}>
-      <div className="report-export-actions" style={{ display: "flex", gap: "10px" }}>
-        <BusinessRulesPopover buttonText="Reglas de negocio" />
+      <div className="report-export-actions" style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+        <BusinessRulesPopover buttonText="Reglas" />
         <button
           className="primary-button"
           disabled={exporting !== null || !canExportPdf}
@@ -220,13 +220,17 @@ export function ExecutiveExportPanel({ rows, plants, kpis, activeFilterLabels, n
           style={{
             display: "inline-flex",
             alignItems: "center",
-            gap: "6px",
+            gap: "5px",
+            padding: "6px 12px",
+            fontSize: "12px",
+            fontWeight: "600",
+            whiteSpace: "nowrap",
             opacity: canExportPdf ? 1 : 0.5,
             cursor: canExportPdf ? "pointer" : "not-allowed"
           }}
         >
-          <FileText size={16} />
-          {exporting === "pdf" ? "Generando PDF..." : "Descargar PDF ejecutivo"}
+          <FileText size={15} />
+          {exporting === "pdf" ? "Generando..." : "PDF Ejecutivo"}
         </button>
       </div>
       {exportError && <div className="error-banner">{exportError}</div>}

@@ -408,31 +408,31 @@ export default function Dashboard() {
 
   return (
     <div className={`app-shell dashboard-shell ${filtersOpen ? "filters-open" : "filters-closed"}`}>
-      <aside className="sidebar top-bar-filters" style={{ padding: "8px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", minHeight: "56px" }}>
+      <aside className="sidebar top-bar-filters" style={{ padding: "8px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px", minHeight: "56px" }}>
         {/* Lado Izquierdo: Logo + Nivel N1/N2 + Filtros */}
-        <div className="brand" style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "nowrap", flex: "1 1 auto", minWidth: 0 }}>
+        <div className="brand" style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "nowrap", flex: "1 1 auto", minWidth: 0 }}>
           <img src={logoDaia} alt="DAIA Logo" className="brand-logo" style={{ height: '34px', flexShrink: 0 }} />
           
           <div className="level-switcher" style={{ display: "flex", background: "var(--bg-deep)", borderRadius: "8px", padding: "3px", border: "1px solid var(--border-soft)", boxShadow: "inset 0 1px 2px rgba(0,0,0,0.03)", flexShrink: 0 }}>
             <button 
               className={`level-btn ${dashboardLevel === 'N1' ? 'active' : ''}`}
               onClick={() => setDashboardLevel('N1')}
-              style={{ padding: "4px 12px", borderRadius: "6px", border: "none", background: dashboardLevel === 'N1' ? "white" : "transparent", boxShadow: dashboardLevel === 'N1' ? "0 2px 4px rgba(0,0,0,0.05)" : "none", cursor: "pointer", fontWeight: dashboardLevel === 'N1' ? "bold" : "600", color: dashboardLevel === 'N1' ? "var(--d4ia-azul-click)" : "var(--d4ia-gris-texto)", fontSize: "12px", transition: "all 0.2s" }}
+              style={{ padding: "4px 10px", borderRadius: "6px", border: "none", background: dashboardLevel === 'N1' ? "white" : "transparent", boxShadow: dashboardLevel === 'N1' ? "0 2px 4px rgba(0,0,0,0.05)" : "none", cursor: "pointer", fontWeight: dashboardLevel === 'N1' ? "bold" : "600", color: dashboardLevel === 'N1' ? "var(--d4ia-azul-click)" : "var(--d4ia-gris-texto)", fontSize: "12px", transition: "all 0.2s" }}
             >
               N1 Ejecutivo
             </button>
             <button 
               className={`level-btn ${dashboardLevel === 'N2' ? 'active' : ''}`}
               onClick={() => setDashboardLevel('N2')}
-              style={{ padding: "4px 12px", borderRadius: "6px", border: "none", background: dashboardLevel === 'N2' ? "white" : "transparent", boxShadow: dashboardLevel === 'N2' ? "0 2px 4px rgba(0,0,0,0.05)" : "none", cursor: "pointer", fontWeight: dashboardLevel === 'N2' ? "bold" : "600", color: dashboardLevel === 'N2' ? "var(--d4ia-azul-click)" : "var(--d4ia-gris-texto)", fontSize: "12px", transition: "all 0.2s" }}
+              style={{ padding: "4px 10px", borderRadius: "6px", border: "none", background: dashboardLevel === 'N2' ? "white" : "transparent", boxShadow: dashboardLevel === 'N2' ? "0 2px 4px rgba(0,0,0,0.05)" : "none", cursor: "pointer", fontWeight: dashboardLevel === 'N2' ? "bold" : "600", color: dashboardLevel === 'N2' ? "var(--d4ia-azul-click)" : "var(--d4ia-gris-texto)", fontSize: "12px", transition: "all 0.2s" }}
             >
               N2 Operativo
             </button>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'nowrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'nowrap' }}>
             <select 
-              style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid var(--border-soft)", background: "white", color: "var(--d4ia-gris-texto)", fontSize: "12px", outline: "none", minWidth: "140px", maxWidth: "180px", cursor: "pointer", fontWeight: "500", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }}
+              style={{ padding: "5px 8px", borderRadius: "8px", border: "1px solid var(--border-soft)", background: "white", color: "var(--d4ia-gris-texto)", fontSize: "12px", outline: "none", minWidth: "115px", maxWidth: "140px", textOverflow: "ellipsis", cursor: "pointer", fontWeight: "500", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }}
               value={filters.unidad_operativa || ""}
               onChange={(e) => updateGlobalFilters({ unidad_operativa: e.target.value })}
             >
@@ -444,7 +444,7 @@ export default function Dashboard() {
               })}
             </select>
             <select 
-              style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid var(--border-soft)", background: "white", color: "var(--d4ia-gris-texto)", fontSize: "12px", outline: "none", minWidth: "140px", maxWidth: "180px", cursor: "pointer", fontWeight: "500", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }} 
+              style={{ padding: "5px 8px", borderRadius: "8px", border: "1px solid var(--border-soft)", background: "white", color: "var(--d4ia-gris-texto)", fontSize: "12px", outline: "none", minWidth: "115px", maxWidth: "140px", textOverflow: "ellipsis", cursor: "pointer", fontWeight: "500", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }} 
               value={filters.planta || ""} 
               onChange={(e) => updateGlobalFilters({ planta: e.target.value })}
             > 
@@ -454,7 +454,7 @@ export default function Dashboard() {
               ))} 
             </select>
             <select 
-              style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid var(--border-soft)", background: "white", color: "var(--d4ia-gris-texto)", fontSize: "12px", outline: "none", minWidth: "150px", maxWidth: "190px", cursor: "pointer", fontWeight: "500", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }} 
+              style={{ padding: "5px 8px", borderRadius: "8px", border: "1px solid var(--border-soft)", background: "white", color: "var(--d4ia-gris-texto)", fontSize: "12px", outline: "none", minWidth: "125px", maxWidth: "150px", textOverflow: "ellipsis", cursor: "pointer", fontWeight: "500", boxShadow: "0 1px 2px rgba(0,0,0,0.02)" }} 
               value={filters.director_planta || ""} 
               onChange={(e) => updateGlobalFilters({ director_planta: e.target.value })}
             > 
